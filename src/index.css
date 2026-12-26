@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; }
+body { @apply bg-night text-bone font-body antialiased; }
+::selection { background: #d4af37; color: #050505; }
+
+/* Hero ka ek hi bada moment: photo andhere se roshni mein aati hai */
+@keyframes lightUp { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: scale(1); } }
+@keyframes glow { 0%,100% { opacity: .55; } 50% { opacity: .85; } }
+@keyframes drift { from { transform: scale(1); } to { transform: scale(1.12) translate(-2%, -1%); } }
+.hero-photo { animation: lightUp 2.4s ease-out both; }
+.hero-glow { animation: glow 5s ease-in-out infinite; }
+.drift { animation: drift 24s ease-in-out infinite alternate; }
+
+.gold-text { background: linear-gradient(120deg, #8a6d1b, #e8cf7a 45%, #d4af37 70%, #8a6d1b); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.field { @apply w-full bg-ember border border-gold/25 rounded-sm px-4 py-3 text-bone placeholder:text-bone/40 focus:outline-none focus:border-gold; }
+.btn { @apply inline-flex items-center justify-center px-6 py-3 border border-gold text-gold hover:bg-gold hover:text-night transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold focus-visible:outline-offset-2; }
+.btn-solid { @apply bg-gold text-night hover:bg-gold-soft; }
+
+@media (prefers-reduced-motion: reduce) { .hero-photo, .hero-glow, .drift { animation: none; } html { scroll-behavior: auto; } }
+
+/* Print: sirf QR card print hoga */
+@media print {
+  body * { visibility: hidden; }
+  .print-card, .print-card * { visibility: visible; }
+  .print-card { position: fixed; inset: 0; margin: auto; width: 90mm; height: 130mm; }
+  @page { size: A4; margin: 0; }
+}
+
+/* ---- Swarg animations ---- */
+@keyframes spinSlow { to { transform: translate(-50%, -50%) rotate(360deg); } }
+@keyframes twinkle { 0%,100% { opacity: .15; transform: scale(.7); } 50% { opacity: 1; transform: scale(1.3); } }
+@keyframes cloudFloat { from { transform: translateX(-12%); } to { transform: translateX(12%); } }
+@keyframes flicker { 0%,100% { transform: scale(1, 1) rotate(-1deg); } 30% { transform: scale(.94, 1.08) rotate(2deg); } 60% { transform: scale(1.04, .96) rotate(-2deg); } }
+@keyframes sway { 0%,100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+@keyframes breathe { 0%,100% { opacity: .65; } 50% { opacity: 1; } }
+.halo { position: absolute; left: 50%; top: 50%; width: 120vmin; height: 120vmin; transform: translate(-50%, -50%);
+  background: repeating-conic-gradient(from 0deg, rgba(232,207,122,.22) 0deg 3deg, transparent 3deg 12deg);
+  -webkit-mask-image: radial-gradient(circle, #000 0%, transparent 62%); mask-image: radial-gradient(circle, #000 0%, transparent 62%); }
+@media (min-width: 1024px) { .halo { width: 170vmin; height: 170vmin; animation: spinSlow 120s linear infinite; will-change: transform; } }
+@media (min-width: 768px) { .twinkle { animation: twinkle 4s ease-in-out infinite; } }
+.cloud-a { will-change: transform; animation: cloudFloat 38s ease-in-out infinite alternate; }
+.cloud-b { will-change: transform; animation: cloudFloat 55s ease-in-out infinite alternate-reverse; }
+.flame { animation: flicker 1.6s ease-in-out infinite; }
+.breathe { animation: breathe 6s ease-in-out infinite; }
+.glass { background: linear-gradient(145deg, rgba(212,175,55,.10), rgba(255,255,255,.02)); border: 1px solid rgba(212,175,55,.3); }
+@media (prefers-reduced-motion: reduce) { .halo,.twinkle,.cloud-a,.cloud-b,.flame,.garland-sway,.breathe { animation: none; } }
+
+.glow { background: radial-gradient(circle, rgba(212,175,55,.38) 0%, rgba(212,175,55,.12) 45%, transparent 70%); }
+@media (min-width: 768px) { .glass { backdrop-filter: blur(8px); } }
